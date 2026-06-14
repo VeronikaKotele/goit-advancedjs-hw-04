@@ -104,6 +104,40 @@
   display: block;
 }
 
+.load-more {
+  display: none;
+  margin: 20px auto;
+  padding: 10px 20px;
+  font-size: 14px;
+  background-color: rgba(78, 117, 255, 1);
+  color: #ffffff;
+  border: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.load-more.is-active {
+  display: block;
+}
+
+.end-message {
+  display: none;
+  margin: 20px auto;
+  padding: 10px 20px;
+  font-size: 14px;
+  background-color: rgba(255, 61, 0, 1);
+  color: #ffffff;
+  border: none;
+  text-transform: uppercase;
+  cursor: default;
+  border-radius: 8px;
+}
+
+.end-message.is-active {
+  display: block;
+}
+
 @keyframes rotation {
   0% {
     transform: rotate(0deg);

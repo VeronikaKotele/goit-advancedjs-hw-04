@@ -4,6 +4,8 @@ import "simplelightbox/dist/simple-lightbox.min.css";
 const refs = {
     galleryList: document.querySelector('.gallery'),
     preloader: document.querySelector('.loader'),
+    loadMoreButton: document.querySelector('.load-more'),
+    endMessage: document.querySelector('.end-message'),
 }
 
 let lightboxInstance = new SimpleLightbox('.gallery .gallery-link', {
@@ -43,12 +45,12 @@ const makeGalleryItem = ({
     `;
 };
 
-export function createGallery(images) //Ця функція повинна приймати масив images, створювати HTML-розмітку для галереї, додавати її в контейнер галереї та викликати метод екземпляра SimpleLightbox refresh(). Нічого не повертає.
+export async function createGallery(images) //Ця функція повинна приймати масив images, створювати HTML-розмітку для галереї, додавати її в контейнер галереї та викликати метод екземпляра SimpleLightbox refresh(). Нічого не повертає.
 {
     const galleryItems = images
         .map(makeGalleryItem);
 
-    refs.galleryList.innerHTML = galleryItems.join('');
+    refs.galleryList.insertAdjacentHTML('beforeend', galleryItems.join(''));
 
     lightboxInstance.destroy();
     lightboxInstance = new SimpleLightbox('.gallery .gallery-link', {
@@ -70,4 +72,24 @@ export function showLoader() //Ця функція нічого не прийм�
 export function hideLoader() //Ця функція нічого не приймає, повинна прибирати клас для відображення лоадера. Нічого не повертає.
 {
     refs.preloader.classList.remove('is-active');
+}
+
+export function showLoadMoreButton() //Ця функція нічого не приймає, повинна додавати клас для відображення кнопки Load more. Нічого не повертає.
+{
+    refs.loadMoreButton.classList.add('is-active');
+}
+
+export function hideLoadMoreButton() //Ця функція нічого не приймає, повинна прибирати клас для відображення кнопки Load more. Нічого не повертає.
+{
+    refs.loadMoreButton.classList.remove('is-active');
+}
+
+export function showEndOfResultsMessage() 
+{
+    refs.endMessage.classList.add('is-active');
+}
+
+export function hideEndOfResultsMessage()
+{
+    refs.endMessage.classList.remove('is-active');
 }
