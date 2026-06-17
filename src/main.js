@@ -99,7 +99,19 @@ const onSearchFormSubmit = async event => {
 const onLoadMoreButtonClick = async (event) => {
     event.preventDefault();
     state.currentPage += 1;
-    loadImages();
+
+    await loadImages();
+
+    const galleryBox = refs.galleryList.getBoundingClientRect();
+
+    if (galleryBox) {
+        const { height: galleryHeight } = galleryBox;
+
+        window.scrollBy({
+            top: galleryHeight,
+            behavior: 'smooth',
+        });
+    }
 };
 
 refs.searchForm.addEventListener('submit', onSearchFormSubmit);
